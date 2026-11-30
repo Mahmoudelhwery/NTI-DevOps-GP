@@ -6,7 +6,7 @@ from flask import Flask
 
 load_dotenv()  # reads a local .env file if one exists; real env vars take precedence
 
-from db import get_pool  # noqa: E402  (import after env is loaded)
+from db import get_pool
 
 logging.basicConfig(level=logging.INFO)
 log = logging.getLogger(__name__)
