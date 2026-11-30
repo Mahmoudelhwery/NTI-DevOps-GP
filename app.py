@@ -37,6 +37,6 @@ def db_check():
 
 if __name__ == "__main__":
     # Development server only. In production run: gunicorn --bind 0.0.0.0:3000 app:app
-    port = int(os.environ.get("PORT", 3000))
+    port = int(os.environ.get("PORT", "3000"))
     log.info("App is running on port %s", port)
     app.run(host="0.0.0.0", port=port)
