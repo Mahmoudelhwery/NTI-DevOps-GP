@@ -30,7 +30,7 @@ def db_check():
         with get_pool().connection(timeout=5) as conn:
             now = conn.execute("SELECT NOW()").fetchone()[0]
         return f"DB connection successful: {now}", 200
-    except Exception as error:  # report any DB failure as 500, like the Node.js version
+    except OSError as error:  # report any DB failure as 500, like the Node.js version
         log.error("DB connection failed: %s", error)
         return "Database connection failed", 500
 
